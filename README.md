@@ -12,7 +12,7 @@
 A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing happens in your browser - no files uploaded to servers.
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://your-demo-url.com)
-[![GitHub Stars](https://img.shields.io/github/stars/your-username/frontend-pdf-tools?style=social)](https://github.com/your-username/frontend-pdf-tools)
+[![GitHub Stars](https://img.shields.io/github/stars/alitrack/rubypdf?style=social)](https://github.com/alitrack/rubypdf)
 
 </div>
 
@@ -177,13 +177,13 @@ See [CHANGELOG.md](CHANGELOG.md) for details about changes in each version.
 
 ## Support
 
-- 🐛 **Bug Reports**: Use the [GitHub Issues](https://github.com/your-username/frontend-pdf-tools/issues) page
-- 💡 **Feature Requests**: Use the [GitHub Issues](https://github.com/your-username/frontend-pdf-tools/issues) page
+- 🐛 **Bug Reports**: Use the [GitHub Issues](https://github.com/alitrack/rubypdf/issues) page
+- 💡 **Feature Requests**: Use the [GitHub Issues](https://github.com/alitrack/rubypdf/issues) page
 - 📧 **Questions**: Open a discussion on GitHub Issues
 
 ## Star History
 
-If you find this project useful, please consider giving it a ⭐️ on [GitHub](https://github.com/your-username/frontend-pdf-tools)!
+If you find this project useful, please consider giving it a ⭐️ on [GitHub](https://github.com/alitrack/rubypdf)!
 
 ## License
 

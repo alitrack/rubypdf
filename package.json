@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "description": "Privacy-first PDF processing toolkit that runs entirely in your browser",
   "keywords": ["pdf", "frontend", "privacy", "browser", "react", "typescript", "pdf-processing", "merge", "split", "compress", "ocr"],
-  "homepage": "https://github.com/your-username/frontend-pdf-tools#readme",
+  "homepage": "https://github.com/alitrack/rubypdf#readme",
   "bugs": {
-    "url": "https://github.com/your-username/frontend-pdf-tools/issues"
+    "url": "https://github.com/alitrack/rubypdf/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-username/frontend-pdf-tools.git"
+    "url": "git+https://github.com/alitrack/rubypdf.git"
   },
   "license": "Apache-2.0",
   "author": "Your Name <your.email@example.com>",
