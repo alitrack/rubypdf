@@ -81,15 +81,16 @@ const SplitPDF: React.FC = () => {
       let results: Blob[] = []
 
       switch (splitOption.type) {
-        case 'single':
+        case 'single': {
           results = await PDFService.splitPDF(file.file, {
             type: 'pages',
             pages: [splitOption.value as number]
           })
           PDFService.downloadBlob(results[0], `page-${splitOption.value}.pdf`)
           break
+        }
 
-        case 'ranges':
+        case 'ranges': {
           if (!customRanges.trim()) {
             toast.error('Please enter page ranges')
             return
@@ -127,8 +128,9 @@ const SplitPDF: React.FC = () => {
             PDFService.downloadBlob(blob, `pages-${ranges[index]}.pdf`)
           })
           break
+        }
 
-        case 'every':
+        case 'every': {
           const everyNPages = splitOption.value as number
           // Generate page ranges for splitting every N pages using actual page count
           const totalRanges: string[] = []
@@ -146,6 +148,7 @@ const SplitPDF: React.FC = () => {
             PDFService.downloadBlob(blob, `pages-${totalRanges[index]}.pdf`)
           })
           break
+        }
       }
 
       toast.success(`PDF split into ${results.length} file(s)`)

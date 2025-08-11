@@ -5,7 +5,7 @@ export class OCRService {
     _file: File, 
     options: {
       language?: string
-      progressCallback?: (progress: number) => void
+      progressCallback?: (_progress: number) => void
     } = {}
   ): Promise<{ text: string; confidence: number }> {
     const worker = await Tesseract.createWorker(options.language || 'eng', 1, {
@@ -43,33 +43,35 @@ export class OCRService {
     file: File, 
     options: {
       language?: string
-      progressCallback?: (progress: number) => void
+      progressCallback?: (_progress: number) => void
     } = {}
   ): Promise<{ text: string; confidence: number }> {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const worker = await Tesseract.createWorker(options.language || 'eng', 1, {
-          logger: (m: any) => {
-            if (options.progressCallback && m.status === 'recognizing text') {
-              options.progressCallback(m.progress * 100)
+    return new Promise((resolve, reject) => {
+      (async () => {
+        try {
+          const worker = await Tesseract.createWorker(options.language || 'eng', 1, {
+            logger: (m: any) => {
+              if (options.progressCallback && m.status === 'recognizing text') {
+                options.progressCallback(m.progress * 100)
+              }
             }
-          }
-        })
+          })
 
-        await worker.setParameters({
-          tessedit_char_whitelist: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,!?-@#$%^&*()_+={}[]|:;<>"\''
-        })
-        
-        const result = await worker.recognize(file)
-        await worker.terminate()
-        
-        resolve({
-          text: result.data.text,
-          confidence: result.data.confidence
-        })
-      } catch (error) {
-        reject(error)
-      }
+          await worker.setParameters({
+            tessedit_char_whitelist: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,!?-@#$%^&*()_+={}[]|:;<>"\''
+          })
+          
+          const result = await worker.recognize(file)
+          await worker.terminate()
+          
+          resolve({
+            text: result.data.text,
+            confidence: result.data.confidence
+          })
+        } catch (error) {
+          reject(error)
+        }
+      })()
     })
   }
 }

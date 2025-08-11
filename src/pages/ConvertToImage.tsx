@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
-import { Upload, FileText, Trash2, AlertCircle, Image } from 'lucide-react'
+import { Upload, FileText, Trash2, AlertCircle, Image as ImageIcon } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { PDFService } from '../services/pdfService'
 
@@ -221,7 +221,7 @@ const ConvertToImage: React.FC = () => {
           disabled={files.length === 0 || isProcessing}
           className="btn-primary flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Image className="w-5 h-5" />
+          <ImageIcon className="w-5 h-5" />
           <span>{isProcessing ? 'Converting...' : 'Convert to Images'}</span>
         </button>
       </div>

@@ -1,7 +1,5 @@
 # Frontend PDF Tools
 
-<div align="center">
-
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
@@ -11,14 +9,13 @@
 
 A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing happens in your browser - no files uploaded to servers.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://your-demo-url.com)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://app.rubypdf.com)
 [![GitHub Stars](https://img.shields.io/github/stars/alitrack/rubypdf?style=social)](https://github.com/alitrack/rubypdf)
-
-</div>
 
 ## Features
 
 ### Core PDF Operations
+
 - **Merge PDF** - Combine multiple PDF files into one document
 - **Split PDF** - Extract specific pages or split into multiple files
 - **Compress PDF** - Reduce file size while maintaining quality
@@ -26,6 +23,7 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 - **Add Watermark** - Add text or image watermarks to PDF pages
 
 ### Conversion Tools
+
 - **PDF to Images** - Convert PDF pages to PNG, JPG, or WebP
 - **Images to PDF** - Convert multiple images to a single PDF
 - **OCR Text Extraction** - Extract text from scanned PDFs and images
@@ -50,15 +48,16 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 16+ 
+
+- Node.js 16+
 - npm or yarn
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd frontend-pdf-tools
+git clone https://github.com/alitrack/rubypdf
+cd rubypdf
 
 # Install dependencies
 npm install
@@ -75,7 +74,7 @@ npm run preview
 
 ## Project Structure
 
-```
+```text
 src/
 ├── components/          # Reusable UI components
 │   └── Layout.tsx      # Main layout with sidebar navigation
@@ -113,16 +112,19 @@ npm run type-check   # Run TypeScript type checking
 ### Key Features Implementation
 
 #### PDF Processing
+
 - Uses `pdf-lib` for PDF manipulation (merge, split, rotate, watermark)
 - Implements client-side processing without server dependencies
 - Supports batch operations for multiple files
 
 #### OCR Functionality
+
 - Uses `Tesseract.js` for browser-based text recognition
 - Supports multiple languages
 - Real-time progress tracking
 
 #### Image Handling
+
 - Uses Canvas API for image processing
 - Supports various image formats (JPG, PNG, WebP, GIF)
 - Implements quality compression options
@@ -192,12 +194,14 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 ### Apache License 2.0 Summary
 
 You are free to:
+
 - ✅ **Commercial Use** - Use this software in commercial applications
 - ✅ **Modification** - Modify and adapt the software
 - ✅ **Distribution** - Distribute and sublicense the software
 - ✅ **Private Use** - Use the software privately
 
 Conditions:
+
 - 📋 **Include License** - Include a copy of the license in any redistribution
 - 📋 **State Changes** - Include a notice if you modify files
 - 📋 **Copyright Notice** - Preserve copyright notices in the source code

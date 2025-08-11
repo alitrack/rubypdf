@@ -4,7 +4,7 @@ import {
   FileText, 
   Merge, 
   Scissors, 
-  Image, 
+  Image as ImageIcon, 
   FileImage, 
   Type, 
   Zap, 
@@ -32,7 +32,7 @@ const tools = [
   {
     name: 'PDF to Images',
     description: 'Convert PDF pages to PNG, JPG, or WebP images',
-    icon: Image,
+    icon: ImageIcon,
     href: '/convert-to-image',
     color: 'bg-purple-500'
   },
