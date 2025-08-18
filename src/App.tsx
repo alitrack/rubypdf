@@ -10,6 +10,7 @@ import OCR from './pages/OCR'
 import CompressPDF from './pages/CompressPDF'
 import RotatePDF from './pages/RotatePDF'
 import WatermarkPDF from './pages/WatermarkPDF'
+import EncryptPDF from './pages/EncryptPDF'
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
             <Route path="/compress" element={<CompressPDF />} />
             <Route path="/rotate" element={<RotatePDF />} />
             <Route path="/watermark" element={<WatermarkPDF />} />
+            <Route path="/encrypt" element={<EncryptPDF />} />
           </Routes>
         </Layout>
         <Toaster position="top-right" />

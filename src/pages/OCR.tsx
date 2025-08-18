@@ -13,7 +13,7 @@ interface FileItem {
 
 const OCR: React.FC = () => {
   const [files, setFiles] = useState<FileItem[]>([])
-  const [language, setLanguage] = useState('eng')
+  const [language, setLanguage] = useState('chi_sim')
   const [isProcessing, setIsProcessing] = useState(false)
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
@@ -134,7 +134,7 @@ const OCR: React.FC = () => {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">OCR Text Extraction</h1>
         <p className="text-gray-600">
-          Extract text from scanned documents, PDFs, and images using optical character recognition.
+          使用光学字符识别从扫描文档、PDF和图像中提取文本，支持中文识别。
         </p>
       </div>
 
@@ -167,20 +167,20 @@ const OCR: React.FC = () => {
 
       {/* Language Selection */}
       <div className="card p-6 mb-6">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">OCR Settings</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">OCR 设置</h2>
         
         <div className="flex items-center space-x-4">
           <label className="block text-sm font-medium text-gray-700">
-            Language:
+            语言:
           </label>
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             className="px-3 py-2 border border-gray-300 rounded-md"
           >
+            <option value="chi_sim">中文 (简体)</option>
+            <option value="chi_tra">中文 (繁體)</option>
             <option value="eng">English</option>
-            <option value="chi_sim">Chinese (Simplified)</option>
-            <option value="chi_tra">Chinese (Traditional)</option>
             <option value="spa">Spanish</option>
             <option value="fra">French</option>
             <option value="deu">German</option>
@@ -196,7 +196,7 @@ const OCR: React.FC = () => {
         <div className="card p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold text-gray-900">
-              Files to Process ({files.length})
+              待处理文件 ({files.length})
             </h2>
             <button
               onClick={() => setFiles([])}
@@ -230,7 +230,7 @@ const OCR: React.FC = () => {
                 {item.progress !== undefined && (
                   <div className="mb-2">
                     <div className="flex items-center justify-between text-sm text-gray-600 mb-1">
-                      <span>Processing...</span>
+                      <span>处理中...</span>
                       <span>{Math.round(item.progress)}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
@@ -247,13 +247,13 @@ const OCR: React.FC = () => {
                   <div className="mt-3">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-medium text-gray-700">
-                        Extracted Text ({Math.round(item.result.confidence * 100)}% confidence)
+                        提取的文本 ({Math.round(item.result.confidence * 100)}% 置信度)
                       </span>
                       <button
                         onClick={() => copyToClipboard(item.result!.text)}
                         className="text-sm text-primary-600 hover:text-primary-700"
                       >
-                        Copy
+                        复制
                       </button>
                     </div>
                     <div className="bg-gray-50 p-3 rounded max-h-32 overflow-y-auto">
@@ -277,7 +277,7 @@ const OCR: React.FC = () => {
           className="btn-primary flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Type className="w-5 h-5" />
-          <span>{isProcessing ? 'Processing...' : 'Extract Text'}</span>
+          <span>{isProcessing ? '处理中...' : '提取文本'}</span>
         </button>
       </div>
 
@@ -286,13 +286,13 @@ const OCR: React.FC = () => {
         <div className="flex items-start space-x-3">
           <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
           <div>
-            <h3 className="text-sm font-medium text-blue-900 mb-1">About OCR</h3>
+            <h3 className="text-sm font-medium text-blue-900 mb-1">关于 OCR</h3>
             <ul className="text-sm text-blue-700 space-y-1">
-              <li>• OCR (Optical Character Recognition) extracts text from images and scanned documents</li>
-              <li>• For best results, use high-quality, well-lit documents with clear text</li>
-              <li>• Supported languages include English, Chinese, Spanish, French, German, Japanese, Korean, and Russian</li>
-              <li>• Processing happens entirely in your browser - no files are uploaded to servers</li>
-              <li>• Extracted text can be copied or downloaded as a text file</li>
+              <li>• OCR (光学字符识别) 从图像和扫描文档中提取文本</li>
+              <li>• 为获得最佳效果，请使用高质量、光线充足、文字清晰的文档</li>
+              <li>• 支持的语言包括中文、英文、西班牙语、法语、德语、日语、韩语和俄语</li>
+              <li>• 处理完全在浏览器中进行 - 不会上传文件到服务器</li>
+              <li>• 提取的文本可以复制或下载为文本文件</li>
             </ul>
           </div>
         </div>

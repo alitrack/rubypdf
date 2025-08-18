@@ -22,6 +22,12 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 - **Rotate Pages** - Rotate PDF pages by 90°, 180°, or 270°
 - **Add Watermark** - Add text or image watermarks to PDF pages
 
+### Security Tools
+
+- **PDF Encryption** - Add password protection and set permissions
+- **PDF Decryption** - Remove password protection from encrypted PDFs
+- **Digital Signatures** - Verify and list existing digital signatures (signing feature under development)
+
 ### Conversion Tools
 
 - **PDF to Images** - Convert PDF pages to PNG, JPG, or WebP
@@ -32,7 +38,7 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 
 - **Frontend**: React 18 + TypeScript + Vite
 - **Styling**: Tailwind CSS + Lucide React Icons
-- **PDF Processing**: pdf-lib, PDF.js
+- **PDF Processing**: pdf-lib, PDF.js, pdfcpu-wasm
 - **OCR**: Tesseract.js
 - **File Handling**: react-dropzone, file-saver
 - **State Management**: Zustand
@@ -87,11 +93,16 @@ src/
 │   ├── WatermarkPDF.tsx # Watermarking
 │   ├── ConvertToImage.tsx # PDF to image conversion
 │   ├── ImageToPDF.tsx  # Image to PDF conversion
-│   └── OCR.tsx         # Text extraction
+│   ├── OCR.tsx         # Text extraction
+│   └── EncryptPDF.tsx  # PDF encryption/decryption and digital signatures
 ├── services/           # Core processing logic
 │   ├── pdfService.ts   # PDF operations
 │   ├── ocrService.ts   # OCR functionality
-│   └── imageService.ts # Image processing
+│   ├── imageService.ts # Image processing
+│   ├── securityService.ts # PDF encryption and digital signatures
+│   ├── pdfCpuEncryptionService.ts # pdfcpu-wasm encryption service
+│   ├── pdfCpuSignatureService.ts # pdfcpu-wasm signature service
+│   └── wasmPatch.ts    # WASM module loading utilities
 ├── utils/              # Utility functions
 ├── types/              # TypeScript definitions
 └── stores/             # State management
@@ -114,6 +125,7 @@ npm run type-check   # Run TypeScript type checking
 #### PDF Processing
 
 - Uses `pdf-lib` for PDF manipulation (merge, split, rotate, watermark)
+- Uses `pdfcpu-wasm` for PDF encryption, decryption, and digital signature operations
 - Implements client-side processing without server dependencies
 - Supports batch operations for multiple files
 
@@ -146,12 +158,12 @@ npm run type-check   # Run TypeScript type checking
 ## Future Enhancements
 
 - [ ] Image watermark support
-- [ ] PDF password protection
 - [ ] Batch processing optimization
 - [ ] Advanced PDF form filling
-- [ ] Digital signatures
+- [ ] Digital signature signing (verification and listing already implemented)
 - [ ] PDF validation and repair
 - [ ] Mobile app version
+- [ ] Advanced encryption options (AES-256, certificate-based encryption)
 
 ## Contributing
 
