@@ -1,6 +1,4 @@
-import { PDFDocument, rgb as pdfRgb } from 'pdf-lib'
 import forge from 'node-forge'
-import CryptoJS from 'crypto-js'
 import { PdfCpuEncryptionService } from './pdfCpuEncryptionService'
 import { PdfCpuSignatureService } from './pdfCpuSignatureService'
 
@@ -75,8 +73,7 @@ export class SecurityService {
    * Verify digital signature using pdfcpu-wasm
    */
   static async verifySignature(
-    file: File,
-    certificate?: string
+    file: File
   ): Promise<{ isValid: boolean; details: any }> {
     return await PdfCpuSignatureService.verifySignature(file)
   }
@@ -127,22 +124,6 @@ export class SecurityService {
     } catch (error) {
       console.error('Failed to generate certificate:', error)
       throw new Error('Failed to generate certificate')
-    }
-  }
-  
-  // Helper method for certificate generation only
-  private static extractCertificateInfo(certificatePem: string): string {
-    try {
-      const cert = forge.pki.certificateFromPem(certificatePem)
-      return {
-        subject: cert.subject.attributes.map(attr => `${attr.name}: ${attr.value}`).join(', '),
-        issuer: cert.issuer.attributes.map(attr => `${attr.name}: ${attr.value}`).join(', '),
-        validFrom: cert.validity.notBefore.toLocaleString(),
-        validTo: cert.validity.notAfter.toLocaleString()
-      }.toString()
-    } catch (error) {
-      console.error('Failed to extract certificate info:', error)
-      return 'Unknown Certificate'
     }
   }
 }

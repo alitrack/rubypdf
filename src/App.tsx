@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import MergePDF from './pages/MergePDF'
@@ -11,28 +12,32 @@ import CompressPDF from './pages/CompressPDF'
 import RotatePDF from './pages/RotatePDF'
 import WatermarkPDF from './pages/WatermarkPDF'
 import EncryptPDF from './pages/EncryptPDF'
+import ManageAnnotations from './pages/ManageAnnotations'
 
 function App() {
   return (
-    <Router>
-      <div className="min-h-screen bg-gray-50">
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/merge" element={<MergePDF />} />
-            <Route path="/split" element={<SplitPDF />} />
-            <Route path="/convert-to-image" element={<ConvertToImage />} />
-            <Route path="/image-to-pdf" element={<ImageToPDF />} />
-            <Route path="/ocr" element={<OCR />} />
-            <Route path="/compress" element={<CompressPDF />} />
-            <Route path="/rotate" element={<RotatePDF />} />
-            <Route path="/watermark" element={<WatermarkPDF />} />
-            <Route path="/encrypt" element={<EncryptPDF />} />
-          </Routes>
-        </Layout>
-        <Toaster position="top-right" />
-      </div>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <div className="min-h-screen bg-gray-50">
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/merge" element={<MergePDF />} />
+              <Route path="/split" element={<SplitPDF />} />
+              <Route path="/convert-to-image" element={<ConvertToImage />} />
+              <Route path="/image-to-pdf" element={<ImageToPDF />} />
+              <Route path="/ocr" element={<OCR />} />
+              <Route path="/compress" element={<CompressPDF />} />
+              <Route path="/rotate" element={<RotatePDF />} />
+              <Route path="/watermark" element={<WatermarkPDF />} />
+              <Route path="/encrypt" element={<EncryptPDF />} />
+              <Route path="/annotations" element={<ManageAnnotations />} />
+            </Routes>
+          </Layout>
+          <Toaster position="top-right" />
+        </div>
+      </Router>
+    </ErrorBoundary>
   )
 }
 

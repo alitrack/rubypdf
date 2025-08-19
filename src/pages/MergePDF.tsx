@@ -3,6 +3,9 @@ import { useDropzone } from 'react-dropzone'
 import { Upload, FileText, Trash2, AlertCircle, Download } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { PDFService } from '../services/pdfService'
+import { useFileStore } from '../stores/useFileStore'
+import { useErrorStore } from '../stores/useErrorStore'
+import { LoadingSpinner } from '../components/LoadingSpinner'
 
 interface FileItem {
   file: File
@@ -11,7 +14,19 @@ interface FileItem {
 
 const MergePDF: React.FC = () => {
   const [files, setFiles] = useState<FileItem[]>([])
-  const [isProcessing, setIsProcessing] = useState(false)
+  
+  // 使用状态管理
+  const {
+    isUploading,
+    isProcessing,
+    setUploading,
+    setProcessing,
+    addFiles,
+    removeFile: removeStoreFile,
+    clearFiles
+  } = useFileStore()
+  
+  const { addError } = useErrorStore()
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
     const newFiles = acceptedFiles.map(file => ({
@@ -31,6 +46,7 @@ const MergePDF: React.FC = () => {
 
   const removeFile = (id: string) => {
     setFiles(prev => prev.filter(item => item.id !== id))
+    removeStoreFile(id)
   }
 
   const moveFile = (fromIndex: number, toIndex: number) => {
@@ -42,20 +58,39 @@ const MergePDF: React.FC = () => {
 
   const handleMerge = async () => {
     if (files.length < 2) {
+      const error = {
+        id: Math.random().toString(36).substr(2, 9),
+        message: 'Please select at least 2 PDF files to merge',
+        type: 'validation' as const,
+        severity: 'medium' as const,
+        timestamp: new Date().toISOString(),
+        component: 'MergePDF'
+      }
+      addError(error)
       toast.error('Please select at least 2 PDF files to merge')
       return
     }
 
-    setIsProcessing(true)
+    setProcessing(true)
     try {
       const mergedBlob = await PDFService.mergePDFs(files.map(item => item.file))
       PDFService.downloadBlob(mergedBlob, 'merged-document.pdf')
       toast.success('PDFs merged successfully!')
     } catch (error) {
+      const errorObj = {
+        id: Math.random().toString(36).substr(2, 9),
+        message: 'Failed to merge PDFs. Please try again.',
+        type: 'processing' as const,
+        severity: 'high' as const,
+        timestamp: new Date().toISOString(),
+        component: 'MergePDF',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      }
+      addError(errorObj)
       toast.error('Failed to merge PDFs. Please try again.')
       console.error('Merge error:', error)
     } finally {
-      setIsProcessing(false)
+      setProcessing(false)
     }
   }
 
@@ -103,7 +138,10 @@ const MergePDF: React.FC = () => {
               Files to Merge ({files.length})
             </h2>
             <button
-              onClick={() => setFiles([])}
+              onClick={() => {
+                setFiles([])
+                clearFiles()
+              }}
               className="text-red-600 hover:text-red-700 text-sm font-medium"
             >
               Clear All
@@ -165,6 +203,7 @@ const MergePDF: React.FC = () => {
         >
           <Download className="w-5 h-5" />
           <span>{isProcessing ? 'Merging...' : 'Merge PDFs'}</span>
+          {isProcessing && <LoadingSpinner size="sm" className="ml-2" />}
         </button>
       </div>
 

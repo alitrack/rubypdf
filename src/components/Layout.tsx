@@ -11,6 +11,7 @@ import {
   RotateCw, 
   Droplet,
   Lock,
+  MessageSquare,
   Home
 } from 'lucide-react'
 
@@ -25,6 +26,7 @@ const navigation = [
   { name: 'Rotate', href: '/rotate', icon: RotateCw },
   { name: 'Watermark', href: '/watermark', icon: Droplet },
   { name: 'Encrypt/Sign', href: '/encrypt', icon: Lock },
+  { name: 'Annotations', href: '/annotations', icon: MessageSquare },
 ]
 
 interface LayoutProps {

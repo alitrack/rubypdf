@@ -45,7 +45,7 @@ export default defineConfig({
   base: './',
   plugins: [react(), cjsDefaultExportFix()],
   server: {
-    port: 3001,
+    port: 3003,
     open: true,
     fs: {
       allow: ['..']

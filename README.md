@@ -28,6 +28,13 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 - **PDF Decryption** - Remove password protection from encrypted PDFs
 - **Digital Signatures** - Verify and list existing digital signatures (signing feature under development)
 
+### Annotation Management
+
+- **List Annotations** - View all PDF annotations with detailed information
+- **Remove Annotations** - Delete selected annotations or filter by type
+- **Search & Filter** - Find specific annotations by content, type, or author
+- **Export Data** - Download annotation lists as CSV files
+
 ### Conversion Tools
 
 - **PDF to Images** - Convert PDF pages to PNG, JPG, or WebP
@@ -94,7 +101,8 @@ src/
 │   ├── ConvertToImage.tsx # PDF to image conversion
 │   ├── ImageToPDF.tsx  # Image to PDF conversion
 │   ├── OCR.tsx         # Text extraction
-│   └── EncryptPDF.tsx  # PDF encryption/decryption and digital signatures
+│   ├── EncryptPDF.tsx  # PDF encryption/decryption and digital signatures
+│   └── ManageAnnotations.tsx # PDF annotation management
 ├── services/           # Core processing logic
 │   ├── pdfService.ts   # PDF operations
 │   ├── ocrService.ts   # OCR functionality
@@ -102,6 +110,7 @@ src/
 │   ├── securityService.ts # PDF encryption and digital signatures
 │   ├── pdfCpuEncryptionService.ts # pdfcpu-wasm encryption service
 │   ├── pdfCpuSignatureService.ts # pdfcpu-wasm signature service
+│   ├── pdfCpuAnnotationService.ts # pdfcpu-wasm annotation service
 │   └── wasmPatch.ts    # WASM module loading utilities
 ├── utils/              # Utility functions
 ├── types/              # TypeScript definitions

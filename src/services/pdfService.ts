@@ -17,25 +17,27 @@ export interface PDFProcessingOptions {
 export class PDFService {
   static async getPDFPageCount(file: File): Promise<number> {
     try {
-      const loadingTask = pdfjsLib.getDocument({
-        data: new Uint8Array(await file.arrayBuffer()),
-        disableAutoFetch: true,
-        disableStream: true
-      })
-      
-      const pdf = await loadingTask.promise
-      return pdf.numPages
-    } catch (error) {
-      console.error('Failed to get PDF page count:', error)
-      // Fallback to pdf-lib
+      // First try with pdf-lib (more reliable)
       try {
         const arrayBuffer = await file.arrayBuffer()
         const pdf = await PDFDocument.load(arrayBuffer)
         return pdf.getPageCount()
-      } catch (fallbackError) {
-        console.error('Fallback page count also failed:', fallbackError)
-        throw new Error('Unable to determine PDF page count')
+      } catch (pdfLibError) {
+        console.log('pdf-lib failed, trying PDF.js:', pdfLibError)
+        
+        // Fallback to PDF.js
+        const loadingTask = pdfjsLib.getDocument({
+          data: new Uint8Array(await file.arrayBuffer()),
+          disableAutoFetch: true,
+          disableStream: true
+        })
+        
+        const pdf = await loadingTask.promise
+        return pdf.numPages
       }
+    } catch (error) {
+      console.error('Failed to get PDF page count:', error)
+      throw new Error('Unable to determine PDF page count')
     }
   }
 
@@ -165,7 +167,8 @@ export class PDFService {
         height: viewport.height
       })
       
-      // Clean up
+      // Clean up canvas to prevent memory leaks
+      context?.clearRect(0, 0, canvas.width, canvas.height)
       canvas.width = 0
       canvas.height = 0
     }
