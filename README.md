@@ -31,9 +31,11 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 ### Annotation Management
 
 - **List Annotations** - View all PDF annotations with detailed information
-- **Remove Annotations** - Delete selected annotations or filter by type
+- **Remove Annotations** - Delete annotations directly without listing first, or remove selected annotations with filtering
 - **Search & Filter** - Find specific annotations by content, type, or author
 - **Export Data** - Download annotation lists as CSV files
+- **Direct Deletion** - Remove all annotations or filter by specific types (Text, Link, Highlight, etc.)
+- **Page Range Support** - Limit annotation operations to specific page ranges
 
 ### Conversion Tools
 
