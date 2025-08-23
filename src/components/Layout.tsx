@@ -12,6 +12,7 @@ import {
   Droplet,
   Lock,
   MessageSquare,
+  Paperclip,
   Home
 } from 'lucide-react'
 
@@ -27,6 +28,7 @@ const navigation = [
   { name: 'Watermark', href: '/watermark', icon: Droplet },
   { name: 'Encrypt/Sign', href: '/encrypt', icon: Lock },
   { name: 'Annotations', href: '/annotations', icon: MessageSquare },
+  { name: 'Attachments', href: '/attachments', icon: Paperclip },
 ]
 
 interface LayoutProps {

@@ -11,7 +11,8 @@ import {
   RotateCw, 
   Droplet,
   Shield,
-  Download
+  Download,
+  Paperclip
 } from 'lucide-react'
 
 const tools = [
@@ -70,6 +71,13 @@ const tools = [
     icon: Droplet,
     href: '/watermark',
     color: 'bg-pink-500'
+  },
+  {
+    name: 'Manage Attachments',
+    description: 'List, add, remove, and extract embedded file attachments',
+    icon: Paperclip,
+    href: '/attachments',
+    color: 'bg-teal-500'
   }
 ]
 

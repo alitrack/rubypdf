@@ -13,6 +13,7 @@ import RotatePDF from './pages/RotatePDF'
 import WatermarkPDF from './pages/WatermarkPDF'
 import EncryptPDF from './pages/EncryptPDF'
 import ManageAnnotations from './pages/ManageAnnotations'
+import ManageAttachments from './pages/ManageAttachments'
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
               <Route path="/watermark" element={<WatermarkPDF />} />
               <Route path="/encrypt" element={<EncryptPDF />} />
               <Route path="/annotations" element={<ManageAnnotations />} />
+              <Route path="/attachments" element={<ManageAttachments />} />
             </Routes>
           </Layout>
           <Toaster position="top-right" />

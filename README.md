@@ -37,6 +37,14 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 - **Direct Deletion** - Remove all annotations or filter by specific types (Text, Link, Highlight, etc.)
 - **Page Range Support** - Limit annotation operations to specific page ranges
 
+### Attachment Operations
+
+- **List Attachments** - View all PDF attachments with detailed information
+- **Add Attachments** - Add files as attachments to PDF documents(under development)
+- **Remove Attachments** - Remove specific attachments from PDF documents(under development)
+- **Extract Attachments** - Extract attachments from PDF documents for download
+- **Enhanced File System Access** - Advanced WebAssembly file system integration for reliable attachment handling
+
 ### Conversion Tools
 
 - **PDF to Images** - Convert PDF pages to PNG, JPG, or WebP
@@ -55,10 +63,10 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 
 ## Privacy & Security
 
-✅ **100% Private** - All processing happens in your browser  
-✅ **No Server Uploads** - Files never leave your device  
-✅ **Open Source** - Free and transparent  
-✅ **No Registration** - Use immediately without accounts  
+✅ **100% Private** - All processing happens in your browser
+✅ **No Server Uploads** - Files never leave your device
+✅ **Open Source** - Free and transparent
+✅ **No Registration** - Use immediately without accounts
 
 ## Getting Started
 
@@ -104,7 +112,8 @@ src/
 │   ├── ImageToPDF.tsx  # Image to PDF conversion
 │   ├── OCR.tsx         # Text extraction
 │   ├── EncryptPDF.tsx  # PDF encryption/decryption and digital signatures
-│   └── ManageAnnotations.tsx # PDF annotation management
+│   ├── ManageAnnotations.tsx # PDF annotation management
+│   └── ManageAttachments.tsx # PDF attachment management
 ├── services/           # Core processing logic
 │   ├── pdfService.ts   # PDF operations
 │   ├── ocrService.ts   # OCR functionality
@@ -113,6 +122,7 @@ src/
 │   ├── pdfCpuEncryptionService.ts # pdfcpu-wasm encryption service
 │   ├── pdfCpuSignatureService.ts # pdfcpu-wasm signature service
 │   ├── pdfCpuAnnotationService.ts # pdfcpu-wasm annotation service
+│   ├── pdfCpuAttachmentService.ts # pdfcpu-wasm attachment service
 │   └── wasmPatch.ts    # WASM module loading utilities
 ├── utils/              # Utility functions
 ├── types/              # TypeScript definitions

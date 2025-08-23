@@ -24,7 +24,7 @@
     "url": "git+https://github.com/alitrack/rubypdf.git"
   },
   "license": "Apache-2.0",
-  "author": "Your Name <your.email@example.com>",
+  "author": "Steven Lee <rocsky@gmail.com>",
   "engines": {
     "node": ">=16.0.0"
   },
