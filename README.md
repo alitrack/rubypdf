@@ -96,42 +96,6 @@ npm run build
 npm run preview
 ```
 
-## Project Structure
-
-```text
-src/
-├── components/          # Reusable UI components
-│   └── Layout.tsx      # Main layout with sidebar navigation
-├── pages/              # Feature pages
-│   ├── Home.tsx        # Dashboard/landing page
-│   ├── MergePDF.tsx    # PDF merging functionality
-│   ├── SplitPDF.tsx    # PDF splitting functionality
-│   ├── CompressPDF.tsx # PDF compression
-│   ├── RotatePDF.tsx   # Page rotation
-│   ├── WatermarkPDF.tsx # Watermarking
-│   ├── ConvertToImage.tsx # PDF to image conversion
-│   ├── ImageToPDF.tsx  # Image to PDF conversion
-│   ├── OCR.tsx         # Text extraction
-│   ├── EncryptPDF.tsx  # PDF encryption/decryption and digital signatures
-│   ├── ManageAnnotations.tsx # PDF annotation management
-│   ├── ManageAttachments.tsx # PDF attachment management
-│   └── ManageTrim.tsx # PDF page trimming functionality
-├── services/           # Core processing logic
-│   ├── pdfService.ts   # PDF operations
-│   ├── ocrService.ts   # OCR functionality
-│   ├── imageService.ts # Image processing
-│   ├── securityService.ts # PDF encryption and digital signatures
-│   ├── pdfCpuEncryptionService.ts # pdfcpu-wasm encryption service
-│   ├── pdfCpuSignatureService.ts # pdfcpu-wasm signature service
-│   ├── pdfCpuAnnotationService.ts # pdfcpu-wasm annotation service
-│   ├── pdfCpuAttachmentService.ts # pdfcpu-wasm attachment service
-│   ├── pdfCpuTrimService.ts # pdfcpu-wasm trim service
-│   └── wasmPatch.ts    # WASM module loading utilities
-├── utils/              # Utility functions
-├── types/              # TypeScript definitions
-└── stores/             # State management
-```
-
 ## Development
 
 ### Available Scripts
