@@ -21,7 +21,7 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 - **Compress PDF** - Reduce file size while maintaining quality
 - **Rotate Pages** - Rotate PDF pages by 90°, 180°, or 270°
 - **Add Watermark** - Add text or image watermarks to PDF pages
-- **Trim PDF** - Extract selected pages to create a new PDF document
+- **Trim PDF** - Extract selected pages to create a new PDF document with comprehensive page selection validation supporting multiple formats (single pages, ranges, even/odd pages, etc.)
 
 ### Security Tools
 
