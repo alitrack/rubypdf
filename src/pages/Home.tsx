@@ -12,7 +12,8 @@ import {
   Droplet,
   Shield,
   Download,
-  Paperclip
+  Paperclip,
+  Crop
 } from 'lucide-react'
 
 const tools = [
@@ -78,6 +79,13 @@ const tools = [
     icon: Paperclip,
     href: '/attachments',
     color: 'bg-teal-500'
+  },
+  {
+    name: 'Trim PDF',
+    description: 'Trim selected pages from a PDF to create a new document',
+    icon: Crop,
+    href: '/trim',
+    color: 'bg-amber-500'
   }
 ]
 

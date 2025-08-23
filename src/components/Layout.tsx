@@ -13,6 +13,7 @@ import {
   Lock,
   MessageSquare,
   Paperclip,
+  Crop,
   Home
 } from 'lucide-react'
 
@@ -29,6 +30,7 @@ const navigation = [
   { name: 'Encrypt/Sign', href: '/encrypt', icon: Lock },
   { name: 'Annotations', href: '/annotations', icon: MessageSquare },
   { name: 'Attachments', href: '/attachments', icon: Paperclip },
+  { name: 'Trim PDF', href: '/trim', icon: Crop },
 ]
 
 interface LayoutProps {

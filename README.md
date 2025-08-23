@@ -21,6 +21,7 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 - **Compress PDF** - Reduce file size while maintaining quality
 - **Rotate Pages** - Rotate PDF pages by 90°, 180°, or 270°
 - **Add Watermark** - Add text or image watermarks to PDF pages
+- **Trim PDF** - Extract selected pages to create a new PDF document
 
 ### Security Tools
 
@@ -113,7 +114,8 @@ src/
 │   ├── OCR.tsx         # Text extraction
 │   ├── EncryptPDF.tsx  # PDF encryption/decryption and digital signatures
 │   ├── ManageAnnotations.tsx # PDF annotation management
-│   └── ManageAttachments.tsx # PDF attachment management
+│   ├── ManageAttachments.tsx # PDF attachment management
+│   └── ManageTrim.tsx # PDF page trimming functionality
 ├── services/           # Core processing logic
 │   ├── pdfService.ts   # PDF operations
 │   ├── ocrService.ts   # OCR functionality
@@ -123,6 +125,7 @@ src/
 │   ├── pdfCpuSignatureService.ts # pdfcpu-wasm signature service
 │   ├── pdfCpuAnnotationService.ts # pdfcpu-wasm annotation service
 │   ├── pdfCpuAttachmentService.ts # pdfcpu-wasm attachment service
+│   ├── pdfCpuTrimService.ts # pdfcpu-wasm trim service
 │   └── wasmPatch.ts    # WASM module loading utilities
 ├── utils/              # Utility functions
 ├── types/              # TypeScript definitions

@@ -14,6 +14,7 @@ import WatermarkPDF from './pages/WatermarkPDF'
 import EncryptPDF from './pages/EncryptPDF'
 import ManageAnnotations from './pages/ManageAnnotations'
 import ManageAttachments from './pages/ManageAttachments'
+import ManageTrim from './pages/ManageTrim'
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
               <Route path="/encrypt" element={<EncryptPDF />} />
               <Route path="/annotations" element={<ManageAnnotations />} />
               <Route path="/attachments" element={<ManageAttachments />} />
+              <Route path="/trim" element={<ManageTrim />} />
             </Routes>
           </Layout>
           <Toaster position="top-right" />
