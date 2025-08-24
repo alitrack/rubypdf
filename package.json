@@ -37,6 +37,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
     "@hyzyla/pdfium": "^2.1.9",
     "clsx": "^2.0.0",
     "crypto-js": "^4.2.0",

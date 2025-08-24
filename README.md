@@ -41,8 +41,8 @@ A pure frontend PDF processing toolkit inspired by Stirling-PDF. All processing 
 ### Attachment Operations
 
 - **List Attachments** - View all PDF attachments with detailed information
-- **Add Attachments** - Add files as attachments to PDF documents(under development)
-- **Remove Attachments** - Remove specific attachments from PDF documents(under development)
+- **Add Attachments** - Add files as attachments to PDF documents
+- **Remove Attachments** - Remove specific attachments from PDF documents
 - **Extract Attachments** - Extract attachments from PDF documents for download
 - **Enhanced File System Access** - Advanced WebAssembly file system integration for reliable attachment handling
 

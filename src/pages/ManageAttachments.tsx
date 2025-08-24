@@ -1,9 +1,9 @@
 import React, { useState, useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
-import { Upload, FileText, Trash2, AlertCircle, List, Trash, Search, Copy, Download, Plus, FileArchive, FileImage, Eye, X, ZoomIn, ZoomOut, RotateCcw, Loader2 } from 'lucide-react'
+import { Upload, FileText, Trash2, AlertCircle, List, Trash, Search, Copy, Download, Plus, FileArchive, FileImage, File, Eye, X, ZoomIn, ZoomOut, RotateCcw, Loader2 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { PDFService } from '../services/pdfService'
-import { PdfCpuAttachmentService, AttachmentInfo, AttachmentListOptions, AttachmentRemoveOptions, AttachmentExtractOptions } from '../services/pdfCpuAttachmentService'
+import { PdfCpuAttachmentService, AttachmentInfo, AttachmentListOptions, AttachmentAddOptions, AttachmentRemoveOptions, AttachmentExtractOptions } from '../services/pdfCpuAttachmentService'
 
 interface FileItem {
   file: File
@@ -29,7 +29,7 @@ const ManageAttachments: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [attachmentFiles, setAttachmentFiles] = useState<AttachmentFileItem[]>([])
   const [extractedFiles, setExtractedFiles] = useState<{ [fileName: string]: Blob }>({})
-  const [showAddAttachmentNotice, setShowAddAttachmentNotice] = useState(false)
+
   const [previewAttachment, setPreviewAttachment] = useState<AttachmentInfo | null>(null)
   const [previewContent, setPreviewContent] = useState<string | null>(null)
   const [previewLoading, setPreviewLoading] = useState(false)
@@ -150,13 +150,47 @@ const ManageAttachments: React.FC = () => {
   }
 
   const handleAddAttachments = async () => {
-    // Show development notice instead of executing the function
-    setShowAddAttachmentNotice(true)
+    if (!file) {
+      toast.error('Please select a PDF file')
+      return
+    }
+
+    if (attachmentFiles.length === 0) {
+      toast.error('Please select files to attach')
+      return
+    }
+
+    setIsProcessing(true)
+    try {
+      const options: AttachmentAddOptions = {}
+      
+      if (password) {
+        options.password = password
+      }
+
+      console.log('🔍 DEBUG: Adding attachments with options:', options)
+      const filesToAttach = attachmentFiles.map(af => af.file)
+      const outputBlob = await PdfCpuAttachmentService.addAttachments(file.file, filesToAttach, options)
+      
+      // Generate filename
+      const originalName = file.file.name.replace('.pdf', '')
+      const timestamp = new Date().toISOString().slice(0, 10)
+      PDFService.downloadBlob(outputBlob, `${originalName}_with_attachments_${timestamp}.pdf`)
+      
+      toast.success(`Successfully added ${attachmentFiles.length} attachment(s)!`)
+      
+      // Clear attachment files and refresh attachment list
+      setAttachmentFiles([])
+      await handleListAttachments()
+    } catch (error) {
+      console.error('Attachment addition error:', error)
+      toast.error(error instanceof Error ? error.message : 'Failed to add attachments. Please try again.')
+    } finally {
+      setIsProcessing(false)
+    }
   }
 
-  const closeAddAttachmentNotice = () => {
-    setShowAddAttachmentNotice(false)
-  }
+
 
   const handleRemoveAttachments = async () => {
     if (!file) {
@@ -509,11 +543,6 @@ Modified: ${attachment.modificationDate || 'N/A'}`
             <Plus className="w-8 h-8 mx-auto mb-2 text-primary-600" />
             <h3 className="font-medium text-gray-900">Add Attachments</h3>
             <p className="text-sm text-gray-600 mt-1">Embed new files</p>
-            <div className="mt-2">
-              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                🚧 Under Development
-              </span>
-            </div>
           </button>
 
           <button
@@ -856,7 +885,7 @@ Modified: ${attachment.modificationDate || 'N/A'}`
             <h3 className="text-sm font-medium text-blue-900 mb-1">Attachment Management</h3>
             <ul className="text-sm text-blue-700 space-y-1">
               <li>• <strong>List Attachments:</strong> View all embedded files with detailed information</li>
-              <li>• <strong>Add Attachments:</strong> 🚧 Under development - Coming soon</li>
+              <li>• <strong>Add Attachments:</strong> Embed new files into your PDF</li>
               <li>• <strong>Remove Attachments:</strong> Delete embedded files from your PDF</li>
               <li>• <strong>Extract Attachments:</strong> Save embedded files to your device</li>
               <li>• <strong>Preview Attachments:</strong> View attachment contents inline</li>
@@ -867,86 +896,7 @@ Modified: ${attachment.modificationDate || 'N/A'}`
         </div>
       </div>
 
-      {/* Add Attachment Development Notice */}
-      {showAddAttachmentNotice && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg max-w-md w-full p-6">
-            <div className="flex items-center mb-4">
-              <div className="flex-shrink-0">
-                <Plus className="w-6 h-6 text-yellow-600" />
-              </div>
-              <div className="ml-3">
-                <h3 className="text-lg font-medium text-gray-900">Feature Under Development</h3>
-                <p className="text-sm text-gray-500">Add Attachments functionality</p>
-              </div>
-            </div>
 
-            <div className="mb-6">
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="flex">
-                  <AlertCircle className="w-5 h-5 text-blue-400 mr-3 flex-shrink-0" />
-                  <div>
-                    <h4 className="text-sm font-medium text-blue-900 mb-2">Development Status</h4>
-                    <p className="text-sm text-blue-700 mb-3">
-                      The Add Attachments feature is currently under development and not yet available for use.
-                    </p>
-                    
-                    <div className="space-y-2">
-                      <div className="flex items-center text-sm text-blue-700">
-                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></div>
-                        <span>Core functionality implementation in progress</span>
-                      </div>
-                      <div className="flex items-center text-sm text-blue-700">
-                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></div>
-                        <span>File format support being expanded</span>
-                      </div>
-                      <div className="flex items-center text-sm text-blue-700">
-                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></div>
-                        <span>Integration with PDF processing pipeline</span>
-                      </div>
-                      <div className="flex items-center text-sm text-blue-700">
-                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></div>
-                        <span>UI/UX improvements planned</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-                <h4 className="text-sm font-medium text-gray-900 mb-2">Available Features</h4>
-                <ul className="text-sm text-gray-700 space-y-1">
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-                    <span>List Attachments - View all embedded files</span>
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-                    <span>Preview Attachments - View file contents</span>
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-                    <span>Remove Attachments - Delete embedded files</span>
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-                    <span>Extract Attachments - Save embedded files</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="flex justify-end">
-              <button
-                onClick={closeAddAttachmentNotice}
-                className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700"
-              >
-                I Understand
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
     {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
